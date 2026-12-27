@@ -6,9 +6,11 @@ Un petit jeu d'exploration pour la Game Boy d'origine, entièrement développé 
 
 Le phare s'est éteint. Lucie doit trouver trois lucioles pour rallumer la lanterne. La partie dure quelques minutes.
 
+**[Jouer en ligne](https://bakann.github.io/la-lanterne/)** · **[Comprendre comment le jeu est fait](COMMENT-CA-MARCHE.md)** (sans savoir programmer)
+
 ## Jouer
 
-- **Dans un navigateur** : servez le dossier `docs/` (`python3 -m http.server -d docs`) ou activez GitHub Pages sur `main` / `docs`.
+- **Dans un navigateur** : [bakann.github.io/la-lanterne](https://bakann.github.io/la-lanterne/), ou en local avec `python3 -m http.server -d docs`.
 - **Dans un émulateur ou sur une console avec cartouche flash** : `docs/la-lanterne.gb`. La ROM a été testée en émulateur, pas sur une vraie console.
 
 Commandes : croix pour marcher, A pour parler, fouiller et accélérer le texte, Start pour commencer. Au clavier : flèches, X ou Espace (A), W (B), Entrée (Start).
