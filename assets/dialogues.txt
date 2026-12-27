@@ -1,0 +1,72 @@
+; Écrivez au fil de la plume : le retour à la ligne (18 caractères)
+; et le découpage en pages (3 lignes) sont automatiques.
+; Une ligne vide force une nouvelle page.
+
+[intro]
+Basile : Ah, Lucie ! Le phare s'est éteint cette nuit.
+
+Sans lui, les bateaux vont se perdre...
+
+Trouve 3 lucioles et porte-les à la lanterne, dans le phare.
+
+[basile_attente]
+Basile : Fouille les buissons. Et n'oublie pas le chat du phare, il cache tout !
+
+[basile_pret]
+Basile : 3 lucioles ! Vite, monte au phare !
+
+[basile_fin]
+Basile : Regarde comme la mer brille. Merci, Lucie.
+
+[luciole_1]
+Une luciole ! Il en reste 2.
+
+[luciole_2]
+Encore une luciole ! Plus qu'une.
+
+[luciole_3]
+La 3e luciole ! Direction la lanterne du phare.
+
+[buisson_vide]
+Un buisson. Plus rien ne bouge dedans.
+
+[buisson]
+Le buisson s'agite... Quelque chose brille !
+
+[seau]
+Un seau, et dedans un poisson tout frais. Tu prends le poisson.
+
+[seau_vide]
+Un seau vide. Il sent encore le poisson.
+
+[panneau]
+"Phare à l'est. Prière de ne pas nourrir le chat."
+
+[chat]
+Le chat te fixe. Une lueur sort de sous sa patte.
+
+Il a l'air d'avoir faim...
+
+[chat_poisson]
+Le chat file avec le poisson, et la lueur s'envole !
+
+[chat_fin]
+Rrrrrr...
+
+[lanterne]
+La lanterne est froide. Il faut 3 lucioles pour la rallumer.
+
+[lanterne_allume]
+Les lucioles tournent, tournent... et la lanterne s'allume !
+
+[lanterne_fin]
+Elle éclaire jusqu'à l'horizon.
+
+[fin]
+La lumière revient sur la mer.
+
+Au loin, un bateau répond d'un coup de sirène.
+
+FIN
+
+Merci d'avoir joué !

@@ -1,0 +1,10 @@
+; Une note par pas. "-" prolonge la note, "." fait un silence.
+; Première ligne : mélodie. Deuxième ligne : basse.
+
+[nuit 14]
+E5 - - B4 - - C5 - A4 - - - . . . . D5 - - A4 - - B4 - G4 - - - . . . . C5 - - G4 - - A4 - F4 - - - A4 - C5 - B4 - - - G#4 - - - E4 - - - . . . .
+A3 - E3 - A3 - E3 - A3 - E3 - A3 - E3 - G3 - D3 - G3 - D3 - G3 - D3 - G3 - D3 - F3 - C3 - F3 - C3 - F3 - C3 - F3 - C3 - E3 - B3 - E3 - B3 - E3 - B3 - E3 - B3 -
+
+[jour 9]
+G4 - C5 - E5 - D5 C5 A4 - C5 - A4 - G4 - F4 - A4 - C5 - B4 A4 G4 - B4 - D5 - - - G4 - C5 - E5 - G5 E5 D5 - C5 - A4 - B4 C5 F5 - E5 - D5 - B4 - C5 - - - . . . .
+C3 - G3 - C3 - G3 - F3 - C4 - F3 - C4 - F3 - C4 - F3 - C4 - G3 - D3 - G3 - D3 - C3 - G3 - C3 - G3 - F3 - C4 - F3 - C4 - G3 - D3 - G3 - D3 - C3 - G3 - C3 - - -

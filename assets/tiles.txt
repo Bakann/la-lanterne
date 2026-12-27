@@ -1,0 +1,344 @@
+; Dessins de 16 x 16 pixels. 4 nuances :  espace = blanc, "." = clair,
+; "o" = foncé, "#" = noir. "!" après la lettre = le joueur ne passe pas.
+
+[g]
+                
+   .            
+  . .           
+                
+           .    
+          . .   
+                
+                
+     .          
+    . .         
+                
+             .  
+            . . 
+  .             
+ . .            
+                
+
+[,]
+                
+      .   .     
+   .  . . .     
+   o. ..o .     
+    o.o.o       
+    ooooo       
+                
+            .   
+         .  . . 
+         o. .o  
+          o.o   
+                
+   .            
+  . .           
+                
+                
+
+[f]
+                
+    ##          
+   #..#         
+  #.oo.#        
+   #..#         
+    ##     #    
+    o     #.#   
+   ooo   #.o.#  
+    o     #.#   
+           #    
+   #       o    
+  #.#     oo    
+ #.o.#     o    
+  #.#           
+   #            
+   o            
+
+[p]
+                
+ ..       .     
+                
+      .      .  
+                
+   .            
+         ..     
+                
+ .              
+      .      .  
+                
+   ..           
+          .     
+                
+     .       .  
+                
+
+[s]
+.    .    .    .
+   .      .     
+ .      .     . 
+      .     .   
+  .        .    
+     .  .     . 
+.        .      
+   .  .     .   
+       .      . 
+ .   .    .     
+.       .    .  
+   .        .   
+     .    .    .
+ .     .        
+   .      .   . 
+.     .    .    
+
+[w]
+oooooooooooooooo
+oooooooooooooooo
+oo...ooooooooooo
+o.ooo.oooooooooo
+oooooooooo...ooo
+ooooooooo.ooo.oo
+oooooooooooooooo
+oooooooooooooooo
+oooooooooooooooo
+oooo...ooooooooo
+ooo.ooo.oooooooo
+ooooooooooooo..o
+oooooooooooo.oo.
+oooooooooooooooo
+oooooooooooooooo
+oooooooooooooooo
+
+[w2]
+oooooooooooooooo
+oooooooooooooooo
+oooo...ooooooooo
+ooo.ooo.oooooooo
+oooooooooooo...o
+ooooooooooo.ooo.
+oooooooooooooooo
+oooooooooooooooo
+oooooooooooooooo
+oo...ooooooooooo
+o.ooo.oooooooooo
+ooooooooooo...oo
+oooooooooo.ooo.o
+oooooooooooooooo
+oooooooooooooooo
+oooooooooooooooo
+
+[T]!
+     ######     
+   ##......##   
+  #....oo....#  
+ #..oo....o...# 
+ #.o....o..oo.# 
+#....oo.....oo.#
+#.oo....oo..ooo#
+#o....oo...oooo#
+#oo.o...oo.oooo#
+ #oooo.ooooooo# 
+ #oooooooooooo# 
+  ##oooooooo##  
+    ##oooo##    
+      #oo#      
+      #oo#      
+     #oooo#     
+
+[B]!
+                
+                
+     ####       
+   ##....####   
+  #...o......#  
+ #..o....o...o# 
+ #.....o....oo# 
+#..o......o..oo#
+#....o..o...ooo#
+#.o.....  o.ooo#
+#...o..o...oooo#
+#o....o..o.oooo#
+ #oo.o..oooooo# 
+ #ooooooooooo#  
+  ###########   
+                
+
+[P]!
+                
+  ############  
+ #............# 
+ #.oo.ooo.oo..# 
+ #............# 
+ #.ooo.oo.ooo.# 
+ #............# 
+  ############  
+      #oo#      
+      #oo#      
+      #oo#      
+      #oo#      
+    . #oo# .    
+   . .#oo#. .   
+                
+                
+
+[R]!
+.    .    .    .
+   .  ####.     
+ .  ##....## .  
+   #........#   
+  #..  .....o#  
+ #..  ......oo# 
+ #..........oo# 
+#.....o....oooo#
+#....o.o..ooooo#
+#o......oooooo##
+#oo..ooooooooo# 
+ #ooooooooooo## 
+  ###########.  
+.    .        . 
+   .      .     
+.     .    .    
+
+[U]!
+.    .    .    .
+     ######     
+   ##      ##   
+  #          #  
+ #            # 
+ ############## 
+ #............# 
+ #..........oo# 
+ ############## 
+  #........oo#  
+  #........oo#  
+  #........oo#  
+  ############  
+   #......oo#   
+   .########. . 
+.     .    .    
+
+[W]!
+oooooooooooooooo
+ooooooo#ooooooo#
+ooooooo#ooooooo#
+################
+ooo#ooooooo#oooo
+ooo#ooooooo#oooo
+ooo#ooooooo#oooo
+################
+oooooooooooooooo
+ooooooo#ooooooo#
+ooooooo#ooooooo#
+################
+ooo#ooooooo#oooo
+ooo#ooooooo#oooo
+ooo#ooooooo#oooo
+################
+
+[F]
+                
+                
+                
+................
+       .        
+       .        
+       .        
+................
+                
+                
+                
+................
+           .    
+           .    
+           .    
+................
+
+[K]!
+################
+#..............#
+#.## #oo ##.o#.#
+#.##.#oo.##.o#.#
+#.##.#oo.##.o#.#
+################
+#..............#
+#.o#.##. #oo ..#
+#.o#.##..#oo.#.#
+#.o#.##..#oo.#.#
+################
+#..............#
+#..####...o##..#
+#..#..#...o##..#
+################
+#oooooooooooooo#
+
+[r]
+o.o.o.o.o.o.o.o.
+.o.o.o.o.o.o.o.o
+o..............o
+..oooooooooooo..
+o.o..........o.o
+..o....oo....o..
+o.o...o..o...o.o
+..o..o....o..o..
+o.o..o....o..o.o
+..o...o..o...o..
+o.o....oo....o.o
+..o..........o..
+o.oooooooooooo.o
+................
+o.o.o.o.o.o.o.o.
+.o.o.o.o.o.o.o.o
+
+[X]
+                
+                
+################
+#o.o.o.o.o.o.o.#
+#.o.o.o.o.o.o.o#
+#o.o.o.o.o.o.o.#
+#.o.o.o.o.o.o.o#
+#o.o.o.o.o.o.o.#
+#.o.o.o.o.o.o.o#
+################
+      ....      
+     ......     
+    ........    
+      ....      
+      ....      
+                
+
+[O]!
+      ####      
+     #    #     
+   ##########   
+   #oooooooo#   
+  ############  
+  #oo#oooo#oo#  
+  #oo#o##o#oo#  
+  #oo#o##o#oo#  
+  #oo#o##o#oo#  
+  #oo#oooo#oo#  
+  ############  
+   #........#   
+    #......#    
+   #........#   
+  #..........#  
+  ############  
+
+[O2]!
+      ####      
+     #    #     
+   ##########   
+   #        #   
+  ############  
+  #  # .. #  #  
+  # .#.oo.#. #  
+  # .#o##o#. #  
+  # .#.oo.#. #  
+  #  # .. #  #  
+  ############  
+   #........#   
+    #......#    
+   #........#   
+  #..........#  
+  ############  

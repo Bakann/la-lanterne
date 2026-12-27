@@ -1,0 +1,146 @@
+; Personnages de 16 x 16. Ici l'espace est transparent.
+; "." = blanc, "o" = foncé, "#" = noir.
+
+[lucie_bas]
+     ######     
+   ##oooooo##   
+  #oooooooooo#  
+  #oooooooooo#  
+  #oo##..##oo#  
+  #o........o#  
+  #o.#....#.o#  
+  #o.#....#.o#  
+   #........#   
+    ###..###    
+   #oo####oo#   
+  #.#......#.#  
+  #.#..oo..#.#  
+   ##......##   
+    #oo##.#     
+     ##  ##     
+
+[lucie_haut]
+     ######     
+   ##oooooo##   
+  #oooooooooo#  
+  #oooooooooo#  
+  #oooooooooo#  
+  #oooooooooo#  
+  #oooooooooo#  
+  #oooooooooo#  
+   #oooooooo#   
+    ########    
+   #oo####oo#   
+  #.#......#.#  
+  #.#......#.#  
+   ##......##   
+    #oo##.#     
+     ##  ##     
+
+[lucie_cote1]
+     ######     
+   ##oooooo##   
+  #oooooooooo#  
+  #oooooooooo#  
+  #ooooo#....#  
+  #oooo......#  
+  #oooo...#..#  
+  #oooo...#..#  
+   #oo.......#  
+    ########    
+    #oo#oo#     
+    #..#.#.#    
+    #..#.#.#    
+    #...##.#    
+     #oo#oo#    
+     ###  ##    
+
+[lucie_cote2]
+     ######     
+   ##oooooo##   
+  #oooooooooo#  
+  #oooooooooo#  
+  #ooooo#....#  
+  #oooo......#  
+  #oooo...#..#  
+  #oooo...#..#  
+   #oo.......#  
+    ########    
+    #oo#oo#     
+    #...#..#    
+    #...#..#    
+    #....#.#    
+      #oo#      
+      ####      
+
+[basile]
+    ########    
+   #oooooooo#   
+   #oooooooo#   
+  ############  
+   #........#   
+   #.#....#.#   
+   #...##...#   
+   #........#   
+   #.######.#   
+   #........#   
+  ###......###  
+ #oo##....##oo# 
+ #oo#o#..#o#oo# 
+ #..#oo##oo#..# 
+  ##oooooooo##  
+   ####  ####   
+
+[chat]
+                
+                
+                
+  #    #        
+  ##  ##        
+  #oooo#        
+ #oooooo#       
+ #.oo.oo#   ##  
+ #oo##oo#  #oo# 
+ #oooooo#####oo#
+  #oooooooooo#o#
+  #oooooooooo#o#
+  #oooooooooooo#
+  #..ooooo..oo# 
+   ###########  
+                
+
+[luciole1]
+                
+                
+                
+                
+      .  .      
+       ..       
+     .#..#.     
+    . #oo# .    
+   .  #..#  .   
+     .#..#.     
+    . .##. .    
+      .  .      
+                
+                
+                
+                
+
+[luciole2]
+                
+                
+                
+                
+                
+      ....      
+     .####.     
+     .#oo#.     
+     .#..#.     
+     .#..#.     
+      .##.      
+                
+                
+                
+                
+                

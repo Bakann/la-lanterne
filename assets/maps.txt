@@ -1,0 +1,36 @@
+; Chaque salle fait 10 x 9 cases de 16 x 16 pixels.
+; La lettre renvoie au dessin du même nom dans tiles.txt.
+; Un point d'exclamation après le nom d'un dessin veut dire "solide".
+
+[jardin]
+TTTTTTTTTT
+Tg,ggfg,gT
+Tgg,ggggfT
+Tggggggg,g
+Tppppppppp
+Tgpggf,ggg
+T,pgfggBgT
+TgPg,ggggT
+TTTTTTTTTT
+
+[plage]
+TTTTg01gww
+Tg,gg23gww
+Tggfg45gww
+g,ggg67gsw
+pppppppssw
+ggg,gsssww
+TBfgssRsww
+TgssssUsww
+wwwwwwwwww
+
+[phare]
+WWWWWWWWWW
+WKFFFFFFKW
+WFFFFFFFFW
+WFFFOFFFFW
+WFFrrrFFFW
+WFFrrrFFFW
+WFFFFFFFFW
+WFFFFFFFFW
+WWWWXWWWWW
