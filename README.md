@@ -8,6 +8,8 @@ Le phare s'est éteint. Lucie doit trouver trois lucioles pour rallumer la lante
 
 **[Jouer en ligne](https://bakann.github.io/la-lanterne/)** · **[Comprendre comment le jeu est fait](COMMENT-CA-MARCHE.md)** (sans savoir programmer)
 
+Un second jeu se trouve dans ce dépôt : **[Fanal](https://bakann.github.io/la-lanterne/fanal/)**, un jeu de réflexion ([détails](fanal/README.md)).
+
 ## Jouer
 
 - **Dans un navigateur** : [bakann.github.io/la-lanterne](https://bakann.github.io/la-lanterne/), ou en local avec `python3 -m http.server -d docs`.
