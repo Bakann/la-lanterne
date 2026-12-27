@@ -1,0 +1,256 @@
+; Ennemis : grand 16x16, moyen 8x16, petit 8x16. "." blanc, "o" clair, "#" foncé
+[spore 16]
+      .  .      
+   .   oo   .   
+    . oooo .    
+     oo..oo     
+   ooo....ooo   
+  oo..#..#..oo  
+ . o..#..#..o . 
+  .oo......oo.  
+  .oo......oo.  
+ . o........o . 
+  oo..####..oo  
+   ooo.##.ooo   
+     oo..oo     
+    . oooo .    
+   .   oo   .   
+      .  .      
+[spore 8]
+        
+        
+        
+        
+ . oo . 
+  o..o  
+ o#..#o 
+ o....o 
+ o....o 
+ o.##.o 
+  o..o  
+ . oo . 
+        
+        
+        
+        
+[spore 4]
+        
+        
+        
+        
+        
+        
+   oo   
+  o..o  
+  o..o  
+   oo   
+        
+        
+        
+        
+        
+        
+[dard 16]
+       ..       
+       ..       
+      .oo.      
+      .oo.      
+     .o##o.     
+     .o##o.     
+    ..o##o..    
+ ....oo..oo.... 
+ ....oo..oo.... 
+    ..o##o..    
+     .o##o.     
+     .o##o.     
+      .oo.      
+      .oo.      
+       ..       
+       ..       
+[dard 8]
+        
+        
+        
+   ..   
+   ..   
+  .oo.  
+  .##.  
+ ..##.. 
+ ..##.. 
+  .##.  
+  .oo.  
+   ..   
+   ..   
+        
+        
+        
+[dard 4]
+        
+        
+        
+        
+        
+        
+   ..   
+  .oo.  
+  .oo.  
+   ..   
+        
+        
+        
+        
+        
+        
+[oeil 16]
+                
+     ooooooo    
+   oo#######oo  
+  o##.......##o 
+ o#...........#o
+o#....oooo....#o
+o#...o####o...#o
+o#...o#..#o...#o
+o#...o#..#o...#o
+o#...o####o...#o
+o#....oooo....#o
+ o#...........#o
+  o##.......##o 
+   oo#######oo  
+     ooooooo    
+                
+[oeil 8]
+        
+        
+        
+        
+  oooo  
+ o....o 
+o..oo..o
+o.o##o.o
+o.o##o.o
+o..oo..o
+ o....o 
+  oooo  
+        
+        
+        
+        
+[oeil 4]
+        
+        
+        
+        
+        
+        
+  oooo  
+  o##o  
+  o##o  
+  oooo  
+        
+        
+        
+        
+        
+        
+[boum1 16]
+                
+                
+                
+       ..       
+    .  ..  .    
+     .oooo.     
+     oo..oo     
+   ..o....o..   
+   ..o....o..   
+     oo..oo     
+     .oooo.     
+    .  ..  .    
+       ..       
+                
+                
+                
+[boum2 16]
+   .        .   
+      o  o      
+  o          o  
+     .    .     
+ .  o      o  . 
+   .        .   
+  o          o  
+                
+                
+  o          o  
+   .        .   
+ .  o      o  . 
+     .    .     
+  o          o  
+      o  o      
+   .        .   
+[noyau 16]
+     oooooo     
+   oo......oo   
+  o..........o  
+ o....####....o 
+ o..##oooo##..o 
+o...#oo..oo#...o
+o..#oo.##.oo#..o
+o..#o.#..#.o#..o
+o..#o.#..#.o#..o
+o..#oo.##.oo#..o
+o...#oo..oo#...o
+ o..##oooo##..o 
+ o....####....o 
+  o..........o  
+   oo......oo   
+     oooooo     
+[bouclier 8]
+        
+        
+        
+        
+  ####  
+ #oooo# 
+#oo..oo#
+#o....o#
+#o....o#
+#oo..oo#
+ #oooo# 
+  ####  
+        
+        
+        
+        
+[tir 8]
+        
+        
+        
+        
+        
+        
+   ..   
+  ....  
+  ....  
+   ..   
+        
+        
+        
+        
+        
+        
+[balle 8]
+        
+        
+        
+        
+        
+   oo   
+  o..o  
+ o.##.o 
+ o.##.o 
+  o..o  
+   oo   
+        
+        
+        
+        
+        

@@ -12,6 +12,8 @@ Un second jeu se trouve dans ce dépôt : **[Fanal](https://bakann.github.io/la-
 
 Et un troisième : **[Phare de Brume](https://bakann.github.io/la-lanterne/phare-de-brume/)**, un jeu de labyrinthe ([détails](phare-de-brume/README.md)).
 
+Et un quatrième : **[Périhélie](https://bakann.github.io/la-lanterne/perihelie/)**, un shoot em up circulaire ([détails](perihelie/README.md)).
+
 ## Jouer
 
 - **Dans un navigateur** : [bakann.github.io/la-lanterne](https://bakann.github.io/la-lanterne/), ou en local avec `python3 -m http.server -d docs`.

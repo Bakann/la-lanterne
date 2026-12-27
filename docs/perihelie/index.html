@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Périhélie</title>
+<meta name="claude:search" content="Shoot em up circulaire rétro pour Game Boy, jouable dans le navigateur. On tourne autour d'une étoile, on tire vers le centre et on saute entre deux orbites. Console de poche couleur sable, commandes tactiles et clavier.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+/* Nuit prune, console sable, braise de l'étoile */
+:root{color-scheme:dark;--sea:#3a1230;--deep:#260a20;--shell:#f3dfc1;--edge:#c9572b;--sand:#ff8a3d;--ink:#24101f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sea);color:#fff;font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{display:grid;justify-items:center;gap:28px;padding:16px 12px 32px}
+.shell{width:min(100%,430px);background:var(--shell);border-radius:26px 26px 64px 26px;padding:16px 16px 24px;box-shadow:inset 0 -8px 0 var(--edge),0 18px 0 var(--deep)}
+h1{font:600 32px/1 "Pixelify Sans",monospace;margin:2px 4px 12px;color:var(--ink)}
+.glass{position:relative;background:var(--ink);border-radius:12px;padding:12px}
+canvas{display:block;width:100%;aspect-ratio:160/144;image-rendering:pixelated;background:#1a0c22;border-radius:3px}
+#go{position:absolute;inset:12px;background:#12343bd9;color:#fff;font:600 24px/1.2 "Pixelify Sans",monospace;border-radius:3px}
+.pad{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-top:18px}
+#dpad{position:relative;width:148px;height:148px;touch-action:none}
+#dpad::before,#dpad::after{content:"";position:absolute;background:var(--ink);border-radius:9px}
+#dpad::before{inset:50px 0}#dpad::after{inset:0 50px}
+.ab{justify-self:end;display:flex;gap:14px;align-items:flex-end}
+.ab button{width:68px;height:68px;border-radius:50%;background:var(--sand);color:var(--ink);font:600 28px/1 "Pixelify Sans",monospace;box-shadow:0 5px 0 var(--edge)}
+#A{margin-bottom:30px}.ab button.on{transform:translateY(4px);box-shadow:0 1px 0 var(--edge)}
+.mid{display:flex;justify-content:center;gap:12px;margin-top:16px}
+.mid button{min-height:44px;padding:0 18px;border-radius:22px;background:var(--edge);color:#fff;font-weight:700}
+.help{width:min(100%,430px);margin:0}.help p{margin:0 0 8px}a{color:var(--sand)}
+@media(min-width:860px){main{grid-template-columns:430px 330px;justify-content:center;align-items:center;gap:56px;min-height:100vh}}
+</style>
+</head>
+<body>
+<main>
+<section class="shell" aria-label="Console">
+<h1>Périhélie</h1>
+<div class="glass"><canvas id="lcd" width="160" height="144" aria-label="Écran du jeu"></canvas><button id="go">Toucher pour allumer</button></div>
+<div class="pad"><div id="dpad" role="group" aria-label="Croix directionnelle"></div>
+<div class="ab"><button id="B">B</button><button id="A">A</button></div></div>
+<div class="mid"><button id="start">Start</button><button id="mute" aria-pressed="false">Couper le son</button></div>
+</section>
+<section class="help">
+<p>Une étoile s'effondre. Tourne autour d'elle, tire vers le centre et détruis ses quatre noyaux.</p>
+<p><b>Croix</b> : le vaisseau part du côté indiqué et continue de tourner. <b>A</b> maintenu : tir continu. <b>B</b> : changer d'orbite. Près de l'étoile, les points sont doublés. <b>Start</b> : pause.</p>
+<p>Au clavier : flèches, X ou Espace pour A, W pour B, Entrée pour Start.</p>
+<p>Une vraie ROM Game Boy de 32 Ko, inspirée du principe de <a href="https://hh.gbdev.io/game/wyrmhole/">WYRMHOLE</a> de Quinn Painter, écrite de zéro. Émulateur : <a href="https://github.com/binji/binjgb">binjgb</a>.</p>
+</section>
+</main>
+<script src="../vendor/binjgb.js"></script>
+<script src="game.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), go = $('go');
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const LCD = [[255,240,208],[245,150,80],[140,52,84],[26,12,34]];   // 4 nuances
+const ctx = $('lcd').getContext('2d'), img = ctx.createImageData(160, 144);
+const FRAMES = 2048;
+let M, emu, ac, gain, next = 0, last = 0, left = 0, muted = false;
+
+function press(k, on) {
+  if (emu) M['_set_joyp_' + k](emu, on);
+}
+function draw() {
+  const b = new Uint8Array(M.HEAP8.buffer, M._get_frame_buffer_ptr(emu), 160 * 144 * 4), d = img.data;
+  for (let i = 0; i < b.length; i += 4) {
+    const c = LCD[3 - Math.round(b[i + 1] / 85)];
+    d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+function sound() {
+  const src = new Uint8Array(M.HEAP8.buffer, M._get_audio_buffer_ptr(emu), FRAMES * 2);
+  const now = ac.currentTime;
+  if (next < now) next = now + 0.06;
+  const buf = ac.createBuffer(2, FRAMES, ac.sampleRate), l = buf.getChannelData(0), r = buf.getChannelData(1);
+  for (let i = 0; i < FRAMES; i++) { l[i] = src[2 * i] / 255; r[i] = src[2 * i + 1] / 255; }
+  const n = ac.createBufferSource(); n.buffer = buf; n.connect(gain); n.start(next);
+  next += FRAMES / ac.sampleRate;
+}
+function loop(ms) {
+  requestAnimationFrame(loop);
+  const dt = Math.min((ms - (last || ms)) / 1000, 5 / 60); last = ms;
+  const until = M._emulator_get_ticks_f64(emu) + dt * 4194304 - left;
+  for (;;) {
+    const e = M._emulator_run_until_f64(emu, until);
+    if (e & 1) draw();
+    if (e & 2) sound();
+    if (e & 4) break;
+  }
+  left = M._emulator_get_ticks_f64(emu) - until;
+}
+async function boot() {
+  go.disabled = true; go.textContent = 'Un instant…';
+  try {
+    ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+    gain = ac.createGain(); gain.gain.value = muted ? 0 : 0.5; gain.connect(ac.destination);
+    const wasm = await WebAssembly.compile(bytes(WASM_B64));
+    M = await Binjgb({ instantiateWasm: (imports, done) => WebAssembly.instantiate(wasm, imports).then(i => done(i, wasm)) });
+    const rom = bytes(ROM_B64), p = M._malloc(rom.length);
+    new Uint8Array(M.HEAP8.buffer, p, rom.length).set(rom);
+    emu = M._emulator_new_simple(p, rom.length, ac.sampleRate, FRAMES, 0);
+    if (!emu) throw new Error('ROM refusée');
+    M._emulator_set_default_joypad_callback(emu, M._joypad_new());
+    go.hidden = true; requestAnimationFrame(loop);
+  } catch (e) {
+    console.error(e); go.disabled = false; go.textContent = "Le jeu n'a pas démarré. Réessayer";
+  }
+}
+go.onclick = boot;
+
+for (const [id, k] of [['A', 'A'], ['B', 'B'], ['start', 'start']]) {
+  const b = $(id), set = on => { press(k, on); b.classList.toggle('on', on); };
+  b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); set(true); });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, () => set(false));
+}
+const dp = $('dpad'), dirs = ['left', 'right', 'up', 'down'];
+const steer = d => dirs.forEach(k => press(k, k === d));
+const where = e => {
+  const r = dp.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
+  steer(Math.hypot(x, y) < 12 ? null : Math.abs(x) > Math.abs(y) ? (x < 0 ? 'left' : 'right') : (y < 0 ? 'up' : 'down'));
+};
+dp.addEventListener('pointerdown', e => { e.preventDefault(); dp.setPointerCapture(e.pointerId); where(e); });
+dp.addEventListener('pointermove', e => { if (dp.hasPointerCapture(e.pointerId)) where(e); });
+for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) dp.addEventListener(t, () => steer(null));
+dp.addEventListener('contextmenu', e => e.preventDefault());
+
+const KEYS = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', x: 'A', ' ': 'A', w: 'B', z: 'B', Enter: 'start' };
+for (const t of ['keydown', 'keyup']) addEventListener(t, e => {
+  const k = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+  if (!k || !emu || e.ctrlKey || e.metaKey) return;
+  e.preventDefault(); press(k, t === 'keydown');
+});
+addEventListener('blur', () => { steer(null); press('A', false); press('B', false); press('start', false); });
+$('mute').onclick = e => {
+  const off = e.target.getAttribute('aria-pressed') !== 'true';
+  e.target.setAttribute('aria-pressed', off); e.target.textContent = off ? 'Remettre le son' : 'Couper le son';
+  muted = off; if (gain) gain.gain.value = off ? 0 : 0.5;
+};
+}
+</script>
+</body>
+</html>
